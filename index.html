@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>王宇菲十岁生日</title>
+    <!-- 引入好看的字体 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            /* 去掉禁止滚动，允许页面灵活滚动 */
+            overflow-x: hidden; /* 只禁止水平滚动，保留垂直滚动 */
+            min-height: 100vh;
+        }
+        /* 页面通用样式：改为块级布局，允许内容撑开高度 */
+        .page {
+            position: relative;
+            width: 100vw;
+            min-height: 100vh; /* 确保至少占满一屏 */
+            display: none;
+            padding-bottom: 50px; /* 底部留白，避免内容贴边 */
+        }
+        .page1 {
+            display: block;
+        }
+        /* 仅保留bg2作为背景图，不调整透明度 */
+        .bg2 {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('img/bg2.jpg');
+            background-size: cover; /* 全屏覆盖 */
+            background-position: center;
+            background-attachment: fixed; /* 背景固定，内容滚动时背景不动 */
+            z-index: 1;
+            /* 去掉透明度设置，保持原图效果 */
+        }
+        /* 标题样式：更突出，适配单背景 */
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            position: relative;
+            z-index: 3;
+            text-align: center;
+            padding: 30px 20px 10px;
+            color: #ff6b6b; /* 用亮色突出标题 */
+            text-shadow: 2px 2px 4px rgba(255,255,255,0.8);
+            font-size: clamp(28px, 6vw, 48px); /* 响应式字体大小 */
+        }
+        hr {
+            margin: 0 auto 20px;
+            width: 60%;
+            border: 2px solid #ff6b6b;
+            position: relative;
+            z-index: 3;
+        }
+        /* 图片/视频容器：自适应高度，网格布局更灵活 */
+        .media-container {
+            position: relative;
+            z-index: 3;
+            display: grid;
+            gap: 20px;
+            justify-content: center;
+            align-items: center;
+            width: 90%;
+            max-width: 1200px; /* 限制最大宽度，避免大屏变形 */
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        /* 图片样式：闪动动画保持，增加边框美化 */
+        .media-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            animation: flash 3s infinite ease-in-out;
+        }
+        @keyframes flash {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; } /* 减弱闪烁强度 */
+        }
+        /* 视频样式：统一风格 */
+        .media-container video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            animation: flash 3s infinite ease-in-out;
+        }
+        /* 按钮样式：更显眼 */
+        .next-btn {
+            position: relative;
+            z-index: 3;
+            display: block;
+            margin: 30px auto;
+            padding: 15px 40px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #fff;
+            background-color: #ff6b6b;
+            border: 3px solid #fff;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+        }
+        .next-btn:hover {
+            transform: scale(1.05);
+            background-color: #ff4747;
+        }
+        /* 各页面网格布局响应式调整 */
+        .page1 .media-container {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* 自动适配列数 */
+            grid-template-rows: auto auto;
+        }
+        .page2 .media-container {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+        .page3 .media-container {
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        }
+        /* 小屏幕适配 */
+        @media (max-width: 768px) {
+            .media-container {
+                width: 95%;
+                gap: 15px;
+            }
+            .next-btn {
+                padding: 12px 30px;
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 背景音乐 -->
+    <audio src="img/郭顶 - 我们俩 EM.mflac" autoplay loop>
+        您的浏览器不支持音频播放，请更换浏览器或转换音频格式为MP3。
+    </audio>
+
+    <!-- 页面1 -->
+    <section class="page page1">
+        <h1>王宇菲十岁生日，快乐无边</h1>
+        <hr>
+        <div class="bg2"></div>
+        <div class="media-container">
+            <img src="img/pic1.jpg" alt="pic1">
+            <img src="img/pic2.jpg" alt="pic2">
+            <img src="img/pic3.jpg" alt="pic3">
+            <img src="img/pic5.jpg" alt="pic5">
+        </div>
+        <button class="next-btn" id="btnToPage2">进入下一页面</button>
+    </section>
+
+    <!-- 页面2 -->
+    <section class="page page2">
+        <h1>王宇菲十岁生日，快乐无边</h1>
+        <hr>
+        <div class="bg2"></div>
+        <div class="media-container">
+            <img src="img/pic4.jpg" alt="pic4">
+            <video src="img/vodio2.mp4" autoplay loop muted></video>
+            <img src="img/pic9.jpg" alt="pic9">
+        </div>
+        <button class="next-btn" id="btnToPage3">进入下一页面</button>
+    </section>
+
+    <!-- 页面3 -->
+    <section class="page page3">
+        <h1>王宇菲十岁生日，快乐无边</h1>
+        <hr>
+        <div class="bg2"></div>
+        <div class="media-container">
+            <img src="img/pic6.jpg" alt="pic6">
+            <img src="img/pic8.jpg" alt="pic8">
+            <img src="img/pic10.jpg" alt="pic10">
+            <img src="img/pic11.jpg" alt="pic11">
+            <video src="img/vodio1.mp4" autoplay loop muted></video>
+        </div>
+    </section>
+
+    <script>
+        // 页面切换逻辑
+        const btnToPage2 = document.getElementById('btnToPage2');
+        const btnToPage3 = document.getElementById('btnToPage3');
+        const page1 = document.querySelector('.page1');
+        const page2 = document.querySelector('.page2');
+        const page3 = document.querySelector('.page3');
+
+        btnToPage2.addEventListener('click', () => {
+            page1.style.display = 'none';
+            page2.style.display = 'block';
+            window.scrollTo(0, 0); // 切换页面时回到顶部
+        });
+
+        btnToPage3.addEventListener('click', () => {
+            page2.style.display = 'none';
+            page3.style.display = 'block';
+            window.scrollTo(0, 0); // 切换页面时回到顶部
+        });
+    </script>
+</body>
+</html>
